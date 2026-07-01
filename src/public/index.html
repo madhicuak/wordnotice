@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World Pulse Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="grain"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-pulse"></span>
+        <span class="logo-text">World<strong>Pulse</strong></span>
+      </div>
+      <div class="header-meta">
+        <span class="live-badge">● LIVE</span>
+        <span class="current-time" id="currentTime"></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard">
+
+    <!-- HERO SEARCH BAR -->
+    <section class="hero">
+      <h1 class="hero-title">What's happening in <span class="highlight" id="cityHighlight">the world</span>?</h1>
+      <div class="search-bar">
+        <input type="text" id="citySearch" placeholder="Enter a city..." autocomplete="off">
+        <button id="searchBtn" class="btn-primary">Explore</button>
+      </div>
+      <p class="hero-sub">Live data from iTunes · Reddit · World Bank · Open-Meteo</p>
+    </section>
+
+    <!-- API STATUS PILLS -->
+    <div class="api-status-row">
+      <div class="api-pill" data-api="streaming"><span class="dot"></span>iTunes API</div>
+      <div class="api-pill" data-api="social"><span class="dot"></span>Reddit API</div>
+      <div class="api-pill" data-api="opendata"><span class="dot"></span>World Bank + REST Countries</div>
+      <div class="api-pill" data-api="geo"><span class="dot"></span>Open-Meteo</div>
+    </div>
+
+    <!-- GRID -->
+    <div class="grid">
+
+      <!-- WEATHER CARD (Geolocation) -->
+      <article class="card card--weather card--large" id="weatherCard">
+        <div class="card-label">GEOLOCATION API</div>
+        <div class="card-loading"><div class="spinner"></div><span>Fetching weather...</span></div>
+        <div class="card-content weather-content" hidden>
+          <div class="weather-main">
+            <div class="weather-icon" id="weatherIcon"></div>
+            <div class="weather-temp">
+              <span class="temp-value" id="weatherTemp"></span>
+              <span class="temp-unit">°C</span>
+            </div>
+            <div class="weather-feels">Feels like <span id="weatherFeels"></span>°C</div>
+          </div>
+          <div class="weather-details">
+            <div class="weather-desc" id="weatherDesc"></div>
+            <div class="weather-city" id="weatherCity"></div>
+            <div class="weather-stats">
+              <div class="stat"><span class="stat-icon"></span><span id="weatherHumidity"></span>%</div>
+              <div class="stat"><span class="stat-icon"></span><span id="weatherWind"></span> km/h</div>
+              <div class="stat"><span class="stat-icon"></span>UV <span id="weatherUV"></span></div>
+            </div>
+          </div>
+          <div class="forecast" id="forecast"></div>
+        </div>
+      </article>
+
+      <!-- COUNTRY INFO (Open Data) -->
+      <article class="card card--country" id="countryCard">
+        <div class="card-label">OPEN DATA API — REST COUNTRIES + WORLD BANK</div>
+        <div class="card-loading"><div class="spinner"></div><span>Loading country data...</span></div>
+        <div class="card-content country-content" hidden>
+          <div class="country-header">
+            <img class="country-flag" id="countryFlag" src="" alt="">
+            <div>
+              <div class="country-name" id="countryName"></div>
+              <div class="country-capital" id="countryCapital"></div>
+            </div>
+          </div>
+          <div class="country-stats" id="countryStats"></div>
+          <div class="world-bank-section">
+            <div class="wb-title">Economic Indicators</div>
+            <div class="indicators" id="indicators"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- REDDIT POSTS (Social) -->
+      <article class="card card--social card--tall" id="socialCard">
+        <div class="card-label">SOCIAL MEDIA API — REDDIT</div>
+        <div class="card-header-row">
+          <div class="card-title">r/<span id="subredditName">worldnews</span></div>
+          <select id="subredditSelect" class="mini-select">
+            <option value="worldnews">worldnews</option>
+            <option value="technology">technology</option>
+            <option value="science">science</option>
+            <option value="programming">programming</option>
+            <option value="mexico">mexico</option>
+          </select>
+        </div>
+        <div class="card-loading"><div class="spinner"></div><span>Loading posts...</span></div>
+        <div class="card-content posts-content" hidden>
+          <div class="posts-list" id="postsList"></div>
+        </div>
+      </article>
+
+      <!-- MUSIC (Streaming) -->
+      <article class="card card--streaming" id="streamingCard">
+        <div class="card-label">STREAMING API — ITUNES</div>
+        <div class="card-header-row">
+          <div class="card-title">Top Tracks</div>
+          <select id="genreSelect" class="mini-select">
+            <option value="pop hits">Pop</option>
+            <option value="rock hits">Rock</option>
+            <option value="hip hop">Hip-Hop</option>
+            <option value="latin">Latin</option>
+            <option value="electronic">Electronic</option>
+            <option value="jazz">Jazz</option>
+          </select>
+        </div>
+        <div class="card-loading"><div class="spinner"></div><span>Loading tracks...</span></div>
+        <div class="card-content tracks-content" hidden>
+          <div class="tracks-list" id="tracksList"></div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>World Pulse Dashboard · APIs: iTunes Search, Reddit JSON, REST Countries, World Bank, Open-Meteo, ip-api</p>
+    <p class="footer-sub">Built for academic purposes · All data from free public APIs</p>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
